@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Wok Mongolian Bar-B-Q | Endless Bowls. Infinite Flavor.</title>
+  <meta name="description" content="Big Wok Mongolian Bar-B-Q in Lake Forest, CA. Build your own bowl with 24 fresh ingredients cooked on a 500°F open-flame grill. All-you-can-eat, family-friendly dining." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --fire-red: #B22222;
+      --charcoal: #222222;
+      --gold: #DAA520;
+      --cream: #FAF9F6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--charcoal);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    /* Fire text animation */
+    @keyframes flicker {
+      0%, 100% { text-shadow: 0 0 10px #ff4500, 0 0 20px #ff4500, 0 0 40px #B22222; }
+      25% { text-shadow: 0 0 5px #ff6a00, 0 0 15px #ff6a00, 0 0 30px #DAA520; }
+      50% { text-shadow: 0 0 15px #ff4500, 0 0 30px #ff4500, 0 0 60px #B22222; }
+      75% { text-shadow: 0 0 8px #ff8c00, 0 0 20px #ff8c00, 0 0 40px #B22222; }
+    }
+
+    .fire-text { animation: flicker 2s infinite; }
+
+    /* Heat glow on scroll */
+    .heat-glow {
+      transition: box-shadow 0.4s ease, transform 0.3s ease;
+    }
+    .heat-glow.glowing {
+      box-shadow: 0 0 30px rgba(178, 34, 34, 0.6), 0 0 60px rgba(218, 165, 32, 0.3);
+      transform: translateY(-4px);
+    }
+
+    /* Fade in on scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toasted glow on biscuit card */
+    .toasted-glow {
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .toasted-glow:hover {
+      box-shadow: 0 0 40px rgba(218, 165, 32, 0.8), 0 0 80px rgba(218, 165, 32, 0.4);
+      transform: scale(1.03);
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(34, 34, 34, 0.85);
+      border-bottom: 1px solid rgba(178, 34, 34, 0.3);
+    }
+
+    /* Hero */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0000 0%, #2d0a00 40%, #1a0a00 70%, #222 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400&q=80') center/cover no-repeat;
+      opacity: 0.25;
+    }
+
+    /* Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: linear-gradient(to right, var(--fire-red), var(--gold));
+      height: 6px;
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--fire-red);
+      cursor: pointer;
+    }
+
+    /* Cart sidebar */
+    #cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 400px;
+      height: 100vh;
+      background: #1a1a1a;
+      border-left: 2px solid var(--fire-red);
+      z-index: 2000;
+      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow-y: auto;
+      padding: 2rem 1.5rem;
+    }
+    #cart-sidebar.open { right: 0; }
+
+    #cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 1999;
+      display: none;
+    }
+    #cart-overlay.open { display: block; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 3000;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-box {
+      background: #1a1a1a;
+      border: 2px solid var(--gold);
+      border-radius: 20px 20px 0 0;
+      padding: 2.5rem 2rem;
+      max-width: 480px;
+      width: 100%;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .modal-overlay.open .modal-box { transform: translateY(0); }
+
+    /* Mobile menu */
+    #mobile-menu {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 280px;
+      height: 100vh;
+      background: #1a1a1a;
+      border-right: 2px solid var(--fire-red);
+      z-index: 2000;
+      transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 5rem 2rem 2rem;
+    }
+    #mobile-menu.open { left: 0; }
+
+    /* Gallery grid */
+    .gallery-img {
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-img img {
+      transition: transform 0.4s ease;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-img:hover img { transform: scale(1.08); }
+    .gallery-img .label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      padding: 1rem 0.75rem 0.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+    }
+
+    /* Reviews slider */
+    .reviews-track {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--fire-red) #333;
+    }
+    .reviews-track::-webkit-scrollbar { height: 6px; }
+    .reviews-track::-webkit-scrollbar-track { background: #333; }
+    .reviews-track::-webkit-scrollbar-thumb { background: var(--fire-red); border-radius: 3px; }
+
+    .review-card {
+      min-width: 300px;
+      scroll-snap-align: start;
+      flex-shrink: 0;
+    }
+
+    /* Scroll indicator */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    .scroll-indicator { animation: bounce 1.5s infinite; }
+
+    /* Section divider */
+    .flame-divider {
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--fire-red), var(--gold), var(--fire-red), transparent);
+    }
+
+    /* Spice level */
+    .spice-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+    .spice-hot { background: var(--fire-red); }
+    .spice-mild { background: #555; }
+
+    /* Scroll smooth */
+    html { scroll-behavior: smooth; }
+
+    @media (max-width: 768px) {
+      #cart-sidebar { width: 100%; right: -100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =================== NAVIGATION =================== -->
+<nav>
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#hero" class="flex items-center gap-2">
+      <span style="font-family:'Bebas Neue'; font-size:1.6rem; color:var(--fire-red); line-height:1;">BIG WOK</span>
+      <span style="font-family:'Montserrat'; font-size:0.6rem; color:var(--gold); letter-spacing:0.15em; text-transform:uppercase; line-height:1.2;">MONGOLIAN<br>BAR-B-Q</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex items-center gap-6 text-sm font-medium" style="color:var(--cream);">
+      <li><a href="#how-it-works" class="hover:text-yellow-400 transition-colors">How It Works</a></li>
+      <li><a href="#biscuit" class="hover:text-yellow-400 transition-colors">The Biscuit</a></li>
+      <li><a href="#menu" class="hover:text-yellow-400 transition-colors">Menu</a></li>
+      <li><a href="#reviews" class="hover:text-yellow-400 transition-colors">Reviews</a></li>
+      <li><a href="#reservations" class="hover:text-yellow-400 transition-colors">Reserve</a></li>
+      <li><a href="#order" class="hover:text-yellow-400 transition-colors">Order</a></li>
+      <li><a href="#gallery" class="hover:text-yellow-400 transition-colors">Gallery</a></li>
+    </ul>
+
+    <!-- Cart + hamburger -->
+    <div class="flex items-center gap-3">
+      <button id="cart-btn" class="relative p-2 rounded-full transition-colors" style="background:rgba(178,34,34,0.15);" aria-label="Open cart">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold" style="background:var(--fire-red); color:white; display:none;">0</span>
+      </button>
+      <button id="hamburger" class="md:hidden p-2" aria-label="Open menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu">
+  <button id="close-menu" class="absolute top-4 right-4 p-2">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+  <nav class="flex flex-col gap-6">
+    <a href="#how-it-works" class="mobile-nav-link text-xl" style="font-family:'Bebas Neue'; letter-spacing:0.05em; color:var(--cream);">How It Works</a>
+    <a href="#biscuit" class="mobile-nav-link text-xl" style="font-family:'Bebas Neue'; letter-spacing:0.05em; color:var(--cream);">The Biscuit</a>
+    <a href="#menu" class="mobile-nav-link text-xl" style="font-family:'Bebas Neue'; letter-spacing:0.05em; color:var(--cream);">Menu</a>
+    <a href="#reviews" class="mobile-nav-link text-xl" style="font-family:'Bebas Neue'; letter-spacing:0.05em; color:var(--cream);">Reviews</a>
+    <a href="#reservations" class="mobile-nav-link text-xl" style="font-family:'Bebas Neue'; letter-spacing:0.05em; color:var(--cream);">Reserve</a>
+    <a href="#order" class="mobile-nav-link text-xl" style="font-family:'Bebas Neue'; letter-spacing:0.05em; color:var(--cream);">Order</a>
+    <a href="#gallery" class="mobile-nav-link text-xl" style="font-family:'Bebas Neue'; letter-spacing:0.05em; color:var(--cream);">Gallery</a>
+    <a href="#contact" class="mobile-nav-link text-xl" style="font-family:'Bebas Neue'; letter-spacing:0.05em; color:var(--cream);">Contact</a>
+  </nav>
+</div>
+<div id="mobile-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1999;display:none;"></div>
+
+<!-- =================== HERO =================== -->
+<section id="hero">
+  <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+    <p class="text-xs font-semibold tracking-widest mb-4" style="color:var(--gold);">LAKE FOREST, CA &nbsp;•&nbsp; EST. 2010</p>
+    <h1 class="fire-text mb-4" style="font-size:clamp(3.5rem,10vw,8rem); line-height:0.95; color:var(--cream);">
+      ENDLESS BOWLS.<br>INFINITE FLAVOR.
+    </h1>
+    <p class="mb-8 text-lg font-light max-w-xl mx-auto" style="color:rgba(250,249,246,0.8);">
+      Build your own Mongolian bowl from 24 fresh ingredients, sauced to perfection, cooked on a 500°F open-flame grill before your eyes.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#reservations" class="px-8 py-4 rounded font-bold text-sm tracking-widest transition-all hover:scale-105 hover:shadow-lg" style="background:var(--fire-red); color:white; text-transform:uppercase;">Reserve a Table</a>
+      <a href="#order" class="px-8 py-4 rounded font-bold text-sm tracking-widest transition-all hover:scale-105 border-2" style="border-color:var(--gold); color:var(--gold); text-transform:uppercase;">Order Online</a>
+    </div>
+    <div class="mt-16 scroll-indicator" style="color:var(--gold);">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="mx-auto">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+<!-- =================== HOW IT WORKS =================== -->
+<section id="how-it-works" class="py-24 px-4" style="background:#1a1a1a;">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-center text-xs font-semibold tracking-widest mb-3" style="color:var(--gold);">THE EXPERIENCE</p>
+    <h2 class="text-center mb-16 fade-in" style="font-size:clamp(2.5rem,6vw,5rem); color:var(--cream);">HOW THE MAGIC WORKS</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Step 1 -->
+      <div class="heat-glow rounded-2xl p-8 text-center fade-in" style="background:#222; border:1px solid #333;">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold" style="background:var(--fire-red); font-family:'Bebas Neue'; letter-spacing:0.05em;">1</div>
+        <h3 class="text-2xl mb-4" style="color:var(--gold);">CHOOSE YOUR BOWL</h3>
+        <p class="text-sm leading-relaxed" style="color:rgba(250,249,246,0.7);">Browse 24 fresh ingredients — premium proteins, crisp vegetables, fragrant aromatics. Pile your bowl as high as you dare. It's all included.</p>
+        <div class="mt-6 flex flex-wrap gap-2 justify-center">
+          <span class="px-3 py-1 rounded-full text-xs" style="background:rgba(178,34,34,0.2); color:#ff9999; border:1px solid rgba(178,34,34,0.4);">Chicken</span>
+          <span class="px-3 py-1 rounded-full text-xs" style="background:rgba(178,34,34,0.2); color:#ff9999; border:1px solid rgba(178,34,34,0.4);">Beef</span>
+          <span class="px-3 py-1 rounded-full text-xs" style="background:rgba(178,34,34,0.2); color:#ff9999; border:1px solid rgba(178,34,34,0.4);">Shrimp</span>
+          <span class="px-3 py-1 rounded-full text-xs" style="background:rgba(178,34,34,0.2); color:#ff9999; border:1px solid rgba(178,34,34,0.4);">Tofu</span>
+          <span class="px-3 py-1 rounded-full text-xs" style="background:rgba(178,34,34,0.2); color:#ff9999; border:1px solid rgba(178,34,34,0.4);">+ 20 more</span>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="heat-glow rounded-2xl p-8 text-center fade-in" style="background:#222; border:1px solid #333;">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold" style="background:var(--gold); color:#000; font-family:'Bebas Neue'; letter-spacing:0.05em;">2</div>
+        <h3 class="text-2xl mb-4" style="color:var(--gold);">SAUCE IT UP</h3>
+        <p class="text-sm leading-relaxed" style="color:rgba(250,249,246,0.7);">Select your sauce combination from our legendary lineup. Mix and match or go signature — our grill masters know exactly how to balance every flavor.</p>
+        <div class="mt-6 flex flex-wrap gap-2 justify-center">
+          <span class="px-3 py-1 rounded-full text-xs" style="background:rgba(218,165,32,0.2); color:#DAA520; border:1px solid rgba(218,165,32,0.4);">Mongolian Fire</span>
+          <span class="px-3 py-1 rounded-full text-xs" style="background:rgba(218,165,32,0.2); color:#DAA520; border:1px solid rgba(218,165,32,0.4);">Teriyaki Silk</span>
+          <span class="px-3 py-1 rounded-full text-xs" style="background:rgba(218,165,32,0.2); color:#DAA520; border:1px solid rgba(218,165,32,0.4);">Garlic Ginger</span>
+          <span class="px-3 py-1 rounded-full text-xs" style="background:rgba(218,165,32,0.2); color:#DAA520; border:1px solid rgba(218,165,32,0.4);">Sesame Dream</span>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="heat-glow rounded-2xl p-8 text-center fade-in" style="background:#222; border:1px solid #333;">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold" style="background:var(--fire-red); font-family:'Bebas Neue'; letter-spacing:0.05em;">3</div>
+        <h3 class="text-2xl mb-4" style="color:var(--gold);">WATCH IT SIZZLE</h3>
+        <p class="text-sm leading-relaxed" style="color:rgba(250,249,246,0.7);">Hand your bowl to our grill master and watch the show. 500°F open-flame grill. Theatrical cooking. The aroma alone is worth the trip.</p>
+        <div class="mt-6 text-3xl">🔥</div>
+        <p class="mt-2 text-xs" style="color:var(--fire-red);">ALL-YOU-CAN-EAT — GO BACK AS MANY TIMES AS YOU LIKE</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+<!-- =================== BISCUIT LEGEND =================== -->
+<section id="biscuit" class="py-24 px-4" style="background:var(--charcoal);">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-center text-xs font-semibold tracking-widest mb-3" style="color:var(--gold);">THE LEGEND</p>
+    <h2 class="text-center mb-16 fade-in" style="font-size:clamp(2.5rem,6vw,5rem); color:var(--cream);">THE XIAO BING BISCUIT</h2>
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-in">
+        <div class="toasted-glow rounded-2xl overflow-hidden" style="height:400px;">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80" alt="Xiao Bing Sesame Biscuit" class="w-full h-full object-cover" />
+        </div>
+      </div>
+      <div class="fade-in">
+        <h3 class="text-3xl mb-6" style="color:var(--gold);">A SESAME BISCUIT UNLIKE ANY OTHER</h3>
+        <p class="mb-4 leading-relaxed" style="color:rgba(250,249,246,0.8);">Our legendary Xiao Bing is a thick, oven-toasted sesame flatbread that arrives warm at your table. Crispy on the outside, pillowy within — it's the perfect vessel to scoop up every last drop of your sauced bowl.</p>
+        <p class="mb-8 leading-relaxed" style="color:rgba(250,249,246,0.8);">Generations of families have come back to Big Wok not just for the grill experience, but for this humble biscuit that has taken on legendary status in Lake Forest dining lore.</p>
+        <blockquote class="border-l-4 pl-4 italic text-sm" style="border-color:var(--gold); color:rgba(250,249,246,0.7);">
+          "Honestly the biscuits alone are worth the trip. We order extras every single time."<br>
+          <span class="font-semibold not-italic mt-2 block" style="color:var(--gold);">— Sarah M., Google Review ⭐⭐⭐⭐⭐</span>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+<!-- =================== MENU =================== -->
+<section id="menu" class="py-24 px-4" style="background:#1a1a1a;">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-center text-xs font-semibold tracking-widest mb-3" style="color:var(--gold);">SIGNATURE COMBINATIONS</p>
+    <h2 class="text-center mb-4 fade-in" style="font-size:clamp(2.5rem,6vw,5rem); color:var(--cream);">FLAVOR BUILDER</h2>
+    <p class="text-center mb-16 max-w-xl mx-auto text-sm" style="color:rgba(250,249,246,0.6);">Not sure where to start? These chef-curated combinations are our most popular starting points — then make them your own.</p>
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Combo 1 -->
+      <div class="heat-glow rounded-2xl overflow-hidden fade-in" style="background:#222; border:1px solid #333;">
+        <div style="height:200px; overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80" alt="Mongolian Fire Combo" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-3">
+            <h3 class="text-xl" style="color:var(--gold);">MONGOLIAN FIRE</h3>
+            <div class="flex gap-1">
+              <span class="spice-dot spice-hot"></span>
+              <span class="spice-dot spice-hot"></span>
+              <span class="spice-dot spice-hot"></span>
+            </div>
+          </div>
+          <p class="text-xs mb-4 leading-relaxed" style="color:rgba(250,249,246,0.7);">Sliced beef, cabbage, bean sprouts, scallions — drenched in Mongolian Fire sauce with garlic and chili oil. The original. The legend.</p>
+          <div class="flex flex-wrap gap-1 mb-4">
+            <span class="px-2 py-1 text-xs rounded" style="background:rgba(178,34,34,0.2); color:#ff9999;">BEEF</span>
+            <span class="px-2 py-1 text-xs rounded" style="background:rgba(178,34,34,0.2); color:#ff9999;">FIRE SAUCE</span>
+            <span class="px-2 py-1 text-xs rounded" style="background:rgba(178,34,34,0.2); color:#ff9999;">HIGH HEAT</span>
+          </div>
+          <p class="font-bold text-sm" style="color:var(--fire-red);">🌶 SPICE LEVEL: HOT</p>
+        </div>
+      </div>
+      <!-- Combo 2 -->
+      <div class="heat-glow rounded-2xl overflow-hidden fade-in" style="background:#222; border:1px solid #333;">
+        <div style="height:200px; overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80" alt="Teriyaki Silk Combo" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-3">
+            <h3 class="text-xl" style="color:var(--gold);">TERIYAKI SILK</h3>
+            <div class="flex gap-1">
+              <span class="spice-dot spice-hot"></span>
+              <span class="spice-dot spice-mild"></span>
+              <span class="spice-dot spice-mild"></span>
+            </div>
+          </div>
+          <p class="text-xs mb-4 leading-relaxed" style="color:rgba(250,249,246,0.7);">Chicken breast, broccoli, carrots, mushrooms — glazed in sweet teriyaki with sesame seeds and a drizzle of ginger. Family-friendly and deeply satisfying.</p>
+          <div class="flex flex-wrap gap-1 mb-4">
+            <span class="px-2 py-1 text-xs rounded" style="background:rgba(218,165,32,0.2); color:#DAA520;">CHICKEN</span>
+            <span class="px-2 py-1 text-xs rounded" style="background:rgba(218,165,32,0.2); color:#DAA520;">TERIYAKI</span>
+            <span class="px-2 py-1 text-xs rounded" style="background:rgba(218,165,32,0.2); color:#DAA520;">MILD</span>
+          </div>
+          <p class="font-bold text-sm" style="color:var(--gold);">🌿 SPICE LEVEL: MILD</p>
+        </div>
+      </div>
+      <!-- Combo 3 -->
+      <div class="heat-glow rounded-2xl overflow-hidden fade-in" style="background:#222; border:1px solid #333;">
+        <div style="height:200px; overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=600&q=80" alt="Dragon Shrimp Combo" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-3">
+            <h3 class="text-xl" style="color:var(--gold);">DRAGON SHRIMP</h3>
+            <div class="flex gap-1">
+              <span class="spice-dot spice-hot"></span>
+              <span class="spice-dot spice-hot"></span>
+              <span class="spice-dot spice-mild"></span>
+            </div>
+          </div>
+          <p class="text-xs mb-4 leading-relaxed" style="color:rgba(250,249,246,0.7);">Jumbo shrimp, bok choy, water chestnuts, snap peas — tossed in garlic ginger sauce with a chili finish. Light, bright, and addictively good.</p>
+          <div class="flex flex-wrap gap-1 mb-4">
+            <span class="px-2 py-1 text-xs rounded" style="background:rgba(178,34,34,0.2); color:#ff9999;">SHRIMP</span>
+            <span class="px-2 py-1 text-xs rounded" style="background:rgba(178,34,34,0.2); color:#ff9999;">GARLIC GINGER</span>
+            <span class="px-2 py-1 text-xs rounded" style="background:rgba(178,34,34,0.2); color:#ff9999;">MEDIUM</span>
+          </div>
+          <p class="font-bold text-sm" style="color:orange;">🔥 SPICE LEVEL: MEDIUM</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="mt-16 grid md:grid-cols-3 gap-6 fade-in">
+      <div class="rounded-2xl p-6 text-center" style="background:#222; border:1px solid #333;">
+        <p class="text-xs tracking-widest mb-2" style="color:rgba(250,249,246,0.5);">ADULT LUNCH</p>
+        <p class="text-4xl" style="font-family:'Bebas Neue'; color:var(--gold);">$18.45</p>
+        <p class="text-xs mt-2" style="color:rgba(250,249,246,0.5);">Mon–Fri 11am–4pm</p>
+      </div>
+      <div class="rounded-2xl p-6 text-center" style="background:rgba(178,34,34,0.15); border:2px solid var(--fire-red);">
+        <p class="text-xs tracking-widest mb-2" style="color:var(--gold);">ADULT DINNER</p>
+        <p class="text-4xl" style="font-family:'Bebas Neue'; color:var(--cream);">$21.95</p>
+        <p class="text-xs mt-2" style="color:rgba(250,249,246,0.5);">All-You-Can-Eat</p>
+        <span class="inline-block mt-2 px-3 py-1 text-xs rounded-full" style="background:var(--fire-red); color:white;">MOST POPULAR</span>
+      </div>
+      <div class="rounded-2xl p-6 text-center" style="background:#222; border:1px solid #333;">
+        <p class="text-xs tracking-widest mb-2" style="color:rgba(250,249,246,0.5);">DELIVERY</p>
+        <p class="text-4xl" style="font-family:'Bebas Neue'; color:var(--gold);">$16.45<span class="text-xl">+</span></p>
+        <p class="text-xs mt-2" style="color:rgba(250,249,246,0.5);">Per meal delivered</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+<!-- =================== REVIEWS =================== -->
+<section id="reviews" class="py-24 px-4" style="background:var(--charcoal);">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-center text-xs font-semibold tracking-widest mb-3" style="color:var(--gold);">WHAT PEOPLE ARE SAYING</p>
+    <h2 class="text-center mb-4 fade-in" style="font-size:clamp(2.5rem,6vw,5rem); color:var(--cream);">4.5 STARS &nbsp;•&nbsp; 240+ REVIEWS</h2>
+    <p class="text-center mb-12 text-sm" style="color:rgba(250,249,246,0.5);">Scroll to read more →</p>
+    <div class="reviews-track">
+      <div class="review-card rounded-2xl p-6" style="background:#222; border:1px solid #333;">
+        <div class="flex mb-3" style="color:var(--gold);">⭐⭐⭐⭐⭐</div>
+        <p class="text-sm mb-4 leading-relaxed" style="color:rgba(250,249,246,0.8);">"This is hands-down one of my favorite restaurants in all of Orange County. The staff is always so welcoming and the food is consistently excellent."</p>
+        <p class="font-semibold text-sm" style="color:var(--gold);">— Michelle K.</p>
+        <p class="text-xs" style="color:rgba(250,249,246,0.4);">Google Review</p>
+      </div>
+      <div class="review-card rounded-2xl p-6" style="background:#222; border:1px solid #333;">
+        <div class="flex mb-3" style="color:var(--gold);">⭐⭐⭐⭐⭐</div>
+        <p class="text-sm mb-4 leading-relaxed" style="color:rgba(250,249,246,0.8);">"The biscuits are literally the best thing I've ever eaten at a restaurant. I dream about them. We come here every weekend just for those biscuits alone."</p>
+        <p class="font-semibold text-sm" style="color:var(--gold);">— Ryan T.</p>
+        <p class="text-xs" style="color:rgba(250,249,246,0.4);">Yelp Review</p>
+      </div>
+      <div class="review-card rounded-2xl p-6" style="background:#222; border:1px solid #333;">
+        <div class="flex mb-3" style="color:var(--gold);">⭐⭐⭐⭐⭐</div>
+        <p class="text-sm mb-4 leading-relaxed" style="color:rgba(250,249,246,0.8);">"Brought a group of 12 for my birthday dinner. The staff handled our reservation perfectly, the food came out fresh every round. Best value in the area."</p>
+        <p class="font-semibold text-sm" style="color:var(--gold);">— Jasmine L.</p>
+        <p class="text-xs" style="color:rgba(250,249,246,0.4);">Google Review</p>
+      </div>
+      <div class="review-card rounded-2xl p-6" style="background:#222; border:1px solid #333;">
+        <div class="flex mb-3" style="color:var(--gold);">⭐⭐⭐⭐</div>
+        <p class="text-sm mb-4 leading-relaxed" style="color:rgba(250,249,246,0.8);">"Great interactive dining experience. Kids loved watching their food cook on the giant grill. The portion sizes are generous and the ingredients are always fresh."</p>
+        <p class="font-semibold text-sm" style="color:var(--gold);">— David F.</p>
+        <p class="text-xs" style="color:rgba(250,249,246,0.4);">Google Review</p>
+      </div>
+      <div class="review-card rounded-2xl p-6" style="background:#222; border:1px solid #333;">
+        <div class="flex mb-3" style="color:var(--gold);">⭐⭐⭐⭐⭐</div>
+        <p class="text-sm mb-4 leading-relaxed" style="color:rgba(250,249,246,0.8);">"I've been coming here for 8 years and the quality has never dropped. Reliable, delicious, and genuinely fun. A true gem of Lake Forest."</p>
+        <p class="font-semibold text-sm" style="color:var(--gold);">— Patricia N.</p>
+        <p class="text-xs" style="color:rgba(250,249,246,0.4);">Yelp Review</p>
+      </div>
+      <div class="review-card rounded-2xl p-6" style="background:#222; border:1px solid #333;">
+        <div class="flex mb-3" style="color:var(--gold);">⭐⭐⭐⭐⭐</div>
+        <p class="text-sm mb-4 leading-relaxed" style="color:rgba(250,249,246,0.8);">"Amazing all-you-can-eat value. We went back 4 times! The Mongolian Fire sauce combo is an absolute must. Come hungry and leave happy."</p>
+        <p class="font-semibold text-sm" style="color:var(--gold);">— Marcus B.</p>
+        <p class="text-xs" style="color:rgba(250,249,246,0.4);">Google Review</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+<!-- =================== RESERVATIONS =================== -->
+<section id="reservations" class="py-24 px-4" style="background:#1a1a1a;">
+  <div class="max-w-2xl mx-auto">
+    <p class="text-center text-xs font-semibold tracking-widest mb-3" style="color:var(--gold);">BOOK YOUR EXPERIENCE</p>
+    <h2 class="text-center mb-12 fade-in" style="font-size:clamp(2.5rem,6vw,5rem); color:var(--cream);">RESERVE YOUR TABLE</h2>
+    <div class="rounded-2xl p-8 fade-in" style="background:#222; border:1px solid #333;">
+      <!-- Group size slider -->
+      <div class="mb-8">
+        <label class="block text-sm font-semibold mb-4" style="color:var(--cream);">
+          Group Size: <span id="group-size-display" style="color:var(--gold); font-family:'Bebas Neue'; font-size:1.5rem;">8</span> guests
+        </label>
+        <input type="range" id="group-slider" min="2" max="20" value="8" class="w-full" />
+        <div class="flex justify-between text-xs mt-2" style="color:rgba(250,249,246,0.4);">
+          <span>2</span><span>20</span>
+        </div>
+      </div>
+      <!-- Date & Time -->
+      <div class="grid sm:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="block text-xs font-semibold mb-2" style="color:var(--cream);">Date</label>
+          <input type="date" id="res-date" class="w-full px-4 py-3 rounded-lg text-sm" style="background:#333; border:1px solid #444; color:var(--cream); outline:none;" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-2" style="color:var(--cream);">Time</label>
+          <select id="res-time" class="w-full px-4 py-3 rounded-lg text-sm" style="background:#333; border:1px solid #444; color:var(--cream); outline:none;">
+            <option>11:00 AM</option>
+            <option>11:30 AM</option>
+            <option>12:00 PM</option>
+            <option>12:30 PM</option>
+            <option>1:00 PM</option>
+            <option>1:30 PM</option>
+            <option>5:00 PM</option>
+            <option>5:30 PM</option>
+            <option selected>6:00 PM</option>
+            <option>6:30 PM</option>
+            <option>7:00 PM</option>
+            <option>7:30 PM</option>
+          </select>
+        </div>
+      </div>
+      <!-- Name & Phone -->
+      <div class="grid sm:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="block text-xs font-semibold mb-2" style="color:var(--cream);">Name</label>
+          <input type="text" placeholder="Your name" class="w-full px-4 py-3 rounded-lg text-sm" style="background:#333; border:1px solid #444; color:var(--cream); outline:none;" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-2" style="color:var(--cream);">Phone</label>
+          <input type="tel" placeholder="(949) 555-0000" class="w-full px-4 py-3 rounded-lg text-sm" style="background:#333; border:1px solid #444; color:var(--cream); outline:none;" />
+        </div>
+      </div>
+      <button id="reserve-btn" class="w-full py-4 rounded-lg font-bold text-sm tracking-widest transition-all hover:opacity-90 active:scale-95" style="background:var(--fire-red); color:white; text-transform:uppercase;">
+        Reserve Your Table →
+      </button>
+      <p class="text-center text-xs mt-4" style="color:rgba(250,249,246,0.4);">⚠️ DEMO ONLY — No actual reservation is made</p>
+    </div>
+  </div>
+</section>
+
+<!-- Reservation modal -->
+<div id="res-modal" class="modal-overlay">
+  <div class="modal-box text-center">
+    <div class="text-5xl mb-4">🎉</div>
+    <h3 class="text-3xl mb-2" style="font-family:'Bebas Neue'; color:var(--gold);">TABLE SECURED!</h3>
+    <p class="text-sm mb-6" style="color:rgba(250,249,246,0.8);">Your table for <strong id="modal-guests" style="color:var(--gold);">8 guests</strong> has been reserved. We'll see you at Big Wok! A confirmation would normally be sent to your phone.</p>
+    <button id="close-res-modal" class="px-8 py-3 rounded-lg font-bold text-sm" style="background:var(--fire-red); color:white;">Sounds Great!</button>
+  </div>
+</div>
+
+<div class="flame-divider"></div>
+
+<!-- =================== ORDER ONLINE =================== -->
+<section id="order" class="py-24 px-4" style="background:var(--charcoal);">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-center text-xs font-semibold tracking-widest mb-3" style="color:var(--gold);">CRAVE IT NOW</p>
+    <h2 class="text-center mb-4 fade-in" style="font-size:clamp(2.5rem,6vw,5rem); color:var(--cream);">ORDER ONLINE</h2>
+    <p class="text-center mb-12 text-sm" style="color:rgba(250,249,246,0.5);">Build your perfect Mongolian bowl for delivery or pickup.</p>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+      <!-- Meal 1 -->
+      <div class="heat-glow rounded-2xl overflow-hidden fade-in" style="background:#222; border:1px solid #333;">
+        <div style="height:160px; overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80" alt="Classic Mongolian Bowl" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-5">
+          <h3 class="text-xl mb-1" style="color:var(--gold);">CLASSIC MONGOLIAN BOWL</h3>
+          <p class="text-xs mb-3" style="color:rgba(250,249,246,0.6);">Beef, cabbage, scallions, Mongolian Fire sauce, white rice</p>
+          <div class="space-y-2 mb-4">
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="checkbox" checked class="accent-red-700" /> Add extra protein (+$2)
+            </label>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="checkbox" class="accent-red-700" /> Extra spicy
+            </label>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="checkbox" class="accent-red-700" /> Add Xiao Bing biscuit (+$1)
+            </label>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--cream);">$16.45</span>
+            <button class="add-to-cart px-4 py-2 rounded-lg text-xs font-bold transition-all hover:opacity-90" style="background:var(--fire-red); color:white;" data-name="Classic Mongolian Bowl" data-price="16.45">+ Add to Crave Bag</button>
+          </div>
+        </div>
+      </div>
+      <!-- Meal 2 -->
+      <div class="heat-glow rounded-2xl overflow-hidden fade-in" style="background:#222; border:1px solid #333;">
+        <div style="height:160px; overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80" alt="Teriyaki Chicken Bowl" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-5">
+          <h3 class="text-xl mb-1" style="color:var(--gold);">TERIYAKI SILK BOWL</h3>
+          <p class="text-xs mb-3" style="color:rgba(250,249,246,0.6);">Chicken, broccoli, mushrooms, teriyaki sauce, fried rice</p>
+          <div class="space-y-2 mb-4">
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="checkbox" class="accent-red-700" /> Add extra protein (+$2)
+            </label>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="checkbox" checked class="accent-red-700" /> Add Xiao Bing biscuit (+$1)
+            </label>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="checkbox" class="accent-red-700" /> Gluten-free sauce
+            </label>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--cream);">$16.45</span>
+            <button class="add-to-cart px-4 py-2 rounded-lg text-xs font-bold transition-all hover:opacity-90" style="background:var(--fire-red); color:white;" data-name="Teriyaki Silk Bowl" data-price="16.45">+ Add to Crave Bag</button>
+          </div>
+        </div>
+      </div>
+      <!-- Meal 3 -->
+      <div class="heat-glow rounded-2xl overflow-hidden fade-in" style="background:#222; border:1px solid #333;">
+        <div style="height:160px; overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=600&q=80" alt="Dragon Shrimp Bowl" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-5">
+          <h3 class="text-xl mb-1" style="color:var(--gold);">DRAGON SHRIMP BOWL</h3>
+          <p class="text-xs mb-3" style="color:rgba(250,249,246,0.6);">Jumbo shrimp, bok choy, snap peas, garlic ginger sauce, noodles</p>
+          <div class="space-y-2 mb-4">
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="checkbox" class="accent-red-700" /> Add extra shrimp (+$3)
+            </label>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="checkbox" class="accent-red-700" /> Extra garlic
+            </label>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="checkbox" class="accent-red-700" /> Add Xiao Bing biscuit (+$1)
+            </label>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--cream);">$18.45</span>
+            <button class="add-to-cart px-4 py-2 rounded-lg text-xs font-bold transition-all hover:opacity-90" style="background:var(--fire-red); color:white;" data-name="Dragon Shrimp Bowl" data-price="18.45">+ Add to Crave Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-xs" style="color:rgba(250,249,246,0.4);">⚠️ DEMO ONLY — Cart items are local and no payment is processed</p>
+  </div>
+</section>
+
+<!-- Cart Sidebar -->
+<div id="cart-overlay"></div>
+<div id="cart-sidebar">
+  <div class="flex justify-between items-center mb-6">
+    <h3 style="font-family:'Bebas Neue'; font-size:1.8rem; color:var(--gold);">YOUR CRAVE BAG</h3>
+    <button id="close-cart">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="cart-items" class="space-y-4 mb-6">
+    <p id="cart-empty" class="text-sm text-center py-8" style="color:rgba(250,249,246,0.4);">Your bag is empty.<br>Add something delicious!</p>
+  </div>
+
+  <!-- Tip jar -->
+  <div id="tip-section" style="display:none;" class="mb-6 p-4 rounded-xl" style="background:#2a2a2a;">
+    <p class="text-sm font-semibold mb-3" style="color:var(--cream);">Tip Your Grill Cook 🔥</p>
+    <div class="flex gap-2">
+      <button class="tip-btn flex-1 py-2 rounded-lg text-xs font-bold transition-all" style="background:#333; color:var(--cream); border:1px solid #444;" data-tip="10">10%</button>
+      <button class="tip-btn flex-1 py-2 rounded-lg text-xs font-bold transition-all" style="background:var(--fire-red); color:white;" data-tip="18">18%</button>
+      <button class="tip-btn flex-1 py-2 rounded-lg text-xs font-bold transition-all" style="background:#333; color:var(--cream); border:1px solid #444;" data-tip="20">20%</button>
+      <button class="tip-btn flex-1 py-2 rounded-lg text-xs font-bold transition-all" style="background:#333; color:var(--cream); border:1px solid #444;" data-tip="25">25%</button>
+    </div>
+    <p class="text-xs mt-2" style="color:var(--gold);">Tip: <span id="tip-amount">$0.00</span></p>
+  </div>
+
+  <div id="cart-footer" style="display:none;">
+    <div class="flex justify-between mb-2 text-sm">
+      <span style="color:rgba(250,249,246,0.6);">Subtotal</span>
+      <span id="cart-subtotal" style="color:var(--cream);">$0.00</span>
+    </div>
+    <div class="flex justify-between mb-4 text-sm">
+      <span style="color:rgba(250,249,246,0.6);">Tip</span>
+      <span id="cart-tip" style="color:var(--cream);">$0.00</span>
+    </div>
+    <div class="flex justify-between mb-6 font-bold">
+      <span style="color:var(--gold);">Total</span>
+      <span id="cart-total" style="color:var(--gold); font-size:1.2rem;">$0.00</span>
+    </div>
+    <button id="checkout-btn" class="w-full py-4 rounded-lg font-bold text-sm tracking-widest" style="background:var(--fire-red); color:white; text-transform:uppercase;">
+      Checkout →
+    </button>
+  </div>
+</div>
+
+<!-- Checkout modal -->
+<div id="checkout-modal" class="modal-overlay">
+  <div class="modal-box text-center">
+    <div class="text-5xl mb-4">🔥</div>
+    <h3 class="text-3xl mb-2" style="font-family:'Bebas Neue'; color:var(--gold);">ORDER FIRED UP!</h3>
+    <p class="text-sm mb-2" style="color:rgba(250,249,246,0.8);">Your Crave Bag is being prepared by our grill masters. In a real system, you'd receive a confirmation and delivery ETA right now.</p>
+    <p class="text-xs mb-6" style="color:rgba(250,249,246,0.5);">Estimated delivery: 35–45 minutes</p>
+    <button id="close-checkout-modal" class="px-8 py-3 rounded-lg font-bold text-sm" style="background:var(--fire-red); color:white;">Back to Menu</button>
+  </div>
+</div>
+
+<div class="flame-divider"></div>
+
+<!-- =================== GALLERY =================== -->
+<section id="gallery" class="py-24 px-4" style="background:#1a1a1a;">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-center text-xs font-semibold tracking-widest mb-3" style="color:var(--gold);">THE SIZZLE REEL</p>
+    <h2 class="text-center mb-12 fade-in" style="font-size:clamp(2.5rem,6vw,5rem); color:var(--cream);">GALLERY</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3" style="grid-auto-rows:200px;">
+      <div class="gallery-img rounded-xl fade-in" style="grid-row: span 2;">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Wok flames" />
+        <span class="label">OPEN FLAME WOK</span>
+      </div>
+      <div class="gallery-img rounded-xl fade-in">
+        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&q=80" alt="Mongolian bowl" />
+        <span class="label">SIGNATURE BOWL</span>
+      </div>
+      <div class="gallery-img rounded-xl fade-in">
+        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80" alt="Fresh ingredients" />
+        <span class="label">FRESH INGREDIENTS</span>
+      </div>
+      <div class="gallery-img rounded-xl fade-in" style="grid-row: span 2;">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="Xiao Bing biscuit" />
+        <span class="label">XIAO BING BISCUIT</span>
+      </div>
+      <div class="gallery-img rounded-xl fade-in">
+        <img src="https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=400&q=80" alt="Shrimp sizzling" />
+        <span class="label">DRAGON SHRIMP</span>
+      </div>
+      <div class="gallery-img rounded-xl fade-in">
+        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=80" alt="Restaurant atmosphere" />
+        <span class="label">THE ATMOSPHERE</span>
+      </div>
+      <div class="gallery-img rounded-xl fade-in">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="Family dining" />
+        <span class="label">FAMILY DINING</span>
+      </div>
+      <div class="gallery-img rounded-xl fade-in">
+        <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=80" alt="Sauce selection" />
+        <span class="label">SAUCE BAR</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+<!-- =================== CONTACT =================== -->
+<section id="contact" class="py-24 px-4" style="background:var(--charcoal);">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-center text-xs font-semibold tracking-widest mb-3" style="color:var(--gold);">FIND US</p>
+    <h2 class="text-center mb-12 fade-in" style="font-size:clamp(2.5rem,6vw,5rem); color:var(--cream);">COME HUNGRY</h2>
+    <div class="grid md:grid-cols-2 gap-12">
+      <!-- Info -->
+      <div class="space-y-8 fade-in">
+        <div>
+          <h3 class="text-xl mb-3" style="color:var(--gold);">LOCATION</h3>
+          <p style="color:rgba(250,249,246,0.8);">26771 Rancho Pkwy<br>Lake Forest, CA 92630</p>
+        </div>
+        <div>
+          <h3 class="text-xl mb-3" style="color:var(--gold);">HOURS</h3>
+          <div class="space-y-1 text-sm" style="color:rgba(250,249,246,0.8);">
+            <div class="flex justify-between max-w-xs">
+              <span>Mon–Thu &amp; Sun</span>
+              <span style="color:var(--gold);">11:00 AM – 8:30 PM</span>
+            </div>
+            <div class="flex justify-between max-w-xs">
+              <span>Fri–Sat</span>
+              <span style="color:var(--gold);">11:00 AM – 9:00 PM</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xl mb-3" style="color:var(--gold);">CONTACT</h3>
+          <p style="color:rgba(250,249,246,0.8);"><a href="tel:9492157003" class="hover:text-yellow-400 transition-colors">(949) 215-7003</a></p>
+          <p style="color:rgba(250,249,246,0.8);"><a href="http://bigwokmongolianbarbq.shop" target="_blank" class="hover:text-yellow-400 transition-colors">bigwokmongolianbarbq.shop</a></p>
+        </div>
+        <div>
+          <h3 class="text-xl mb-2" style="color:var(--gold);">ACCESSIBILITY</h3>
+          <p class="text-sm" style="color:rgba(250,249,246,0.6);">Wheelchair accessible entrance and seating available.</p>
+        </div>
+      </div>
+      <!-- Map placeholder -->
+      <div class="fade-in">
+        <div class="rounded-2xl overflow-hidden flex items-center justify-center" style="height:350px; background:#222; border:1px solid #333;">
+          <div class="text-center p-8">
+            <div class="text-5xl mb-4">📍</div>
+            <p class="font-bold text-sm mb-2" style="color:var(--gold);">26771 RANCHO PKWY</p>
+            <p class="text-sm mb-4" style="color:rgba(250,249,246,0.6);">Lake Forest, CA 92630</p>
+            <a href="https://maps.google.com/?q=26771+Rancho+Pkwy+Lake+Forest+CA+92630" target="_blank" class="px-6 py-3 rounded-lg text-sm font-bold transition-all hover:opacity-90 inline-block" style="background:var(--fire-red); color:white;">
+              Open in Maps →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FOOTER =================== -->
+<footer class="py-12 px-4 text-center" style="background:#111; border-top:1px solid #222;">
+  <p style="font-family:'Bebas Neue'; font-size:1.5rem; color:var(--fire-red); letter-spacing:0.05em;">BIG WOK MONGOLIAN BAR-B-Q</p>
+  <p class="text-xs mt-2 mb-6" style="color:rgba(250,249,246,0.3); letter-spacing:0.15em;">ENDLESS BOWLS. INFINITE FLAVOR.</p>
+  <p class="text-xs" style="color:rgba(250,249,246,0.2);">This is a demo website. All interactive features are presentational only.</p>
+</footer>
+
+<!-- =================== JAVASCRIPT =================== -->
+<script>
+  // ---- Scroll Animations ----
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.classList.contains('heat-glow')) {
+          entry.target.classList.add('glowing');
+          setTimeout(() => entry.target.classList.remove('glowing'), 1500);
+        }
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in, .heat-glow').forEach(el => observer.observe(el));
+
+  // Re-trigger heat glow on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelectorAll('.heat-glow').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.8 && rect.bottom > 0) {
+        el.classList.add('glowing');
+      } else {
+        el.classList.remove('glowing');
+      }
+    });
+  }, { passive: true });
+
+  // ---- Group Size Slider ----
+  const slider = document.getElementById('group-slider');
+  const display = document.getElementById('group-size-display');
+  slider.addEventListener('input', () => { display.textContent = slider.value; });
+
+  // ---- Mobile Menu ----
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileOverlay = document.getElementById('mobile-overlay');
+  const closeMenu = document.getElementById('close-menu');
+
+  function openMobileMenu() {
+    mobileMenu.classList.add('open');
+    mobileOverlay.style.display = 'block';
+  }
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    mobileOverlay.style.display = 'none';
+  }
+
+  hamburger.addEventListener('click', openMobileMenu);
+  closeMenu.addEventListener('click', closeMobileMenu);
+  mobileOverlay.addEventListener('click', closeMobileMenu);
+  document.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+
+  // ---- Cart ----
+  let cartItems = [];
+  let tipPercent = 18;
+
+  const cartBtn = document.getElementById('cart-btn');
+  const cartSidebar = document.getElementById('cart-sidebar');
+  const cartOverlay = document.getElementById('cart-overlay');
+  const closeCart = document.getElementById('close-cart');
+  const cartCount = document.getElementById('cart-count');
+  const cartEmpty = document.getElementById('cart-empty');
+  const cartItemsEl = document.getElementById('cart-items');
+  const cartFooter = document.getElementById('cart-footer');
+  const tipSection = document.getElementById('tip-section');
+  const cartSubtotal = document.getElementById('cart-subtotal');
+  const cartTip = document.getElementById('cart-tip');
+  const cartTotal = document.getElementById('cart-total');
+  const tipAmountEl = document.getElementById('tip-amount');
+
+  function openCart() {
+    cartSidebar.classList.add('open');
+    cartOverlay.classList.add('open');
+  }
+  function closeCartFn() {
+    cartSidebar.classList.remove('open');
+    cartOverlay.classList.remove('open');
+  }
+
+  cartBtn.addEventListener('click', openCart);
+  closeCart.addEventListener('click', closeCartFn);
+  cartOverlay.addEventListener('click', closeCartFn);
+
+  function renderCart() {
+    const count = cartItems.length;
+    if (count === 0) {
+      cartCount.style.display = 'none';
+      cartEmpty.style.display = 'block';
+      cartFooter.style.display = 'none';
+      tipSection.style.display = 'none';
+      cartItemsEl.querySelectorAll('.cart-item').forEach(el => el.remove());
+      return;
+    }
+
+    cartCount.style.display = 'flex';
+    cartCount.textContent = count;
+    cartEmpty.style.display = 'none';
+    cartFooter.style.display = 'block';
+    tipSection.style.display = 'block';
+
+    // Rebuild items
+    cartItemsEl.querySelectorAll('.cart-item').forEach(el => el.remove());
+    cartItems.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'cart-item flex justify-between items-center py-3';
+      div.style.borderBottom = '1px solid #333';
+      div.innerHTML = `
+        <div>
+          <p class="text-sm font-semibold" style="color:var(--cream);">${item.name}</p>
+          <p class="text-xs" style="color:var(--gold);">$${item.price}</p>
+        </div>
+        <button class="remove-item text-xs px-2 py-1 rounded" style="background:rgba(178,34,34,0.3); color:#ff9999;" data-idx="${idx}">Remove</button>
+      `;
+      cartItemsEl.appendChild(div);
+    });
+
+    cartItemsEl.querySelectorAll('.remove-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cartItems.splice(parseInt(btn.dataset.idx), 1);
+        renderCart();
+      });
+    });
+
+    const subtotal = cartItems.reduce((s, i) => s + parseFloat(i.price), 0);
+    const tip = subtotal * tipPercent / 100;
+    const total = subtotal + tip;
+    cartSubtotal.textContent = '$' + subtotal.toFixed(2);
+    cartTip.textContent = '$' + tip.toFixed(2);
+    cartTotal.textContent = '$' + total.toFixed(2);
+    tipAmountEl.textContent = '$' + tip.toFixed(2);
+  }
+
+  document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cartItems.push({ name: btn.dataset.name, price: btn.dataset.price });
+      renderCart();
+      openCart();
+    });
+  });
+
+  document.querySelectorAll('.tip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      tipPercent = parseInt(btn.dataset.tip);
+      document.querySelectorAll('.tip-btn').forEach(b => {
+        b.style.background = '#333';
+        b.style.color = 'var(--cream)';
+        b.style.border = '1px solid #444';
+      });
+      btn.style.background = 'var(--fire-red)';
+      btn.style.color = 'white';
+      btn.style.border = 'none';
+      renderCart();
+    });
+  });
+
+  // Checkout
+  const checkoutBtn = document.getElementById('checkout-btn');
+  const checkoutModal = document.getElementById('checkout-modal');
+  const closeCheckoutModal = document.getElementById('close-checkout-modal');
+
+  checkoutBtn.addEventListener('click', () => {
+    closeCartFn();
+    checkoutModal.classList.add('open');
+  });
+  closeCheckoutModal.addEventListener('click', () => {
+    checkoutModal.classList.remove('open');
+    cartItems = [];
+    renderCart();
+  });
+
+  // ---- Reservation ----
+  const reserveBtn = document.getElementById('reserve-btn');
+  const resModal = document.getElementById('res-modal');
+  const closeResModal = document.getElementById('close-res-modal');
+  const modalGuests = document.getElementById('modal-guests');
+
+  reserveBtn.addEventListener('click', () => {
+    reserveBtn.textContent = 'Searching for tables...';
+    reserveBtn.disabled = true;
+    setTimeout(() => {
+      reserveBtn.textContent = 'Reserve Your Table →';
+      reserveBtn.disabled = false;
+      modalGuests.textContent = slider.value + ' guests';
+      resModal.classList.add('open');
+    }, 1800);
+  });
+  closeResModal.addEventListener('click', () => { resModal.classList.remove('open'); });
+  resModal.addEventListener('click', (e) => { if (e.target === resModal) resModal.classList.remove('open'); });
+</script>
+</body>
+</html>
