@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Wok Mongolian Bar-B-Q | Lake Forest's Legendary All-You-Can-Eat Stir-Fry</title>
+    <meta name="description" content="Your Bowl. Our Flame. Experience Lake Forest's premier Mongolian BBQ with unlimited customization, fresh ingredients, and our legendary sesame biscuits.">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --fire-red: #B22222;
+            --charcoal: #222222;
+            --goldenrod: #DAA520;
+            --off-white: #FAF9F6;
+        }
+
+        * {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6, .heading-font {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        body {
+            background-color: var(--off-white);
+            overflow-x: hidden;
+        }
+
+        /* Hero Video Background */
+        .hero-video-container {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(178, 34, 34, 0.7) 0%, rgba(34, 34, 34, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Fire Animation */
+        @keyframes flicker {
+            0%, 100% { opacity: 1; text-shadow: 0 0 20px rgba(178, 34, 34, 0.8), 0 0 40px rgba(178, 34, 34, 0.6); }
+            50% { opacity: 0.95; text-shadow: 0 0 15px rgba(178, 34, 34, 0.9), 0 0 30px rgba(178, 34, 34, 0.7); }
+        }
+
+        .fire-text {
+            animation: flicker 3s infinite;
+        }
+
+        /* Glow Effect on Scroll */
+        .heat-glow {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .heat-glow.active {
+            box-shadow: 0 0 30px rgba(218, 165, 32, 0.4), 0 0 60px rgba(178, 34, 34, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* Toasted Glow for Biscuit Card */
+        .biscuit-card {
+            transition: all 0.4s ease;
+        }
+
+        .biscuit-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(218, 165, 32, 0.6), 0 0 50px rgba(218, 165, 32, 0.3);
+        }
+
+        /* Custom Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--fire-red) 0%, #8B0000 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #8B0000 0%, var(--fire-red) 100%);
+            box-shadow: 0 10px 30px rgba(178, 34, 34, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border: 2px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--fire-red);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Slide-out Cart */
+        .cart-panel {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .cart-panel.open {
+            right: 0;
+        }
+
+        /* Fade-in on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Review Slider */
+        .review-slider {
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+
+        .review-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .review-card {
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+
+        /* Parallax Background */
+        .parallax-section {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Loading Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader {
+            border: 4px solid rgba(218, 165, 32, 0.3);
+            border-top: 4px solid var(--fire-red);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Icon Styles */
+        .icon-flame {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--fire-red) 0%, var(--goldenrod) 100%);
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M12 23C7.58 23 4 19.42 4 15c0-3.5 2.5-6.5 6-7 0 2 1 3 3 3s3-1 3-3c3.5.5 6 3.5 6 7 0 4.42-3.58 8-8 8zm0-2c3.31 0 6-2.69 6-6 0-2.5-1.5-4.5-4-5.5-.5 2.5-2 4.5-4 4.5s-3.5-2-4-4.5C3.5 10.5 2 12.5 2 15c0 3.31 2.69 6 6 6z'/%3E%3C/svg%3E");
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M12 23C7.58 23 4 19.42 4 15c0-3.5 2.5-6.5 6-7 0 2 1 3 3 3s3-1 3-3c3.5.5 6 3.5 6 7 0 4.42-3.58 8-8 8zm0-2c3.31 0 6-2.69 6-6 0-2.5-1.5-4.5-4-5.5-.5 2.5-2 4.5-4 4.5s-3.5-2-4-4.5C3.5 10.5 2 12.5 2 15c0 3.31 2.69 6 6 6z'/%3E%3C/svg%3E");
+        }
+
+        /* Step Numbers */
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--fire-red) 0%, var(--goldenrod) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 10px 30px rgba(178, 34, 34, 0.4);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: var(--charcoal);
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.open {
+            left: 0;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 998;
+        }
+
+        .mobile-menu-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .cart-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            .hero-video-container {
+                height: 80vh;
+            }
+        }
+
+        /* Success Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            text-align: center;
+            animation: slideInUp 0.5s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center space-x-3">
+                    <div class="icon-flame" style="width: 40px; height: 40px;"></div>
+                    <h2 class="text-2xl text-white heading-font">BIG WOK</h2>
+                </div>
+                <button onclick="toggleMobileMenu()" class="text-white text-3xl">&times;</button>
+            </div>
+            <nav class="space-y-4">
+                <a href="#home" onclick="toggleMobileMenu()" class="block text-white text-lg py-3 border-b border-gray-700 hover:text-goldenrod transition" style="color: white;">Home</a>
+                <a href="#menu" onclick="toggleMobileMenu()" class="block text-white text-lg py-3 border-b border-gray-700 hover:text-goldenrod transition" style="color: white;">Menu</a>
+                <a href="#how-it-works" onclick="toggleMobileMenu()" class="block text-white text-lg py-3 border-b border-gray-700 hover:text-goldenrod transition" style="color: white;">How It Works</a>
+                <a href="#reservations" onclick="toggleMobileMenu()" class="block text-white text-lg py-3 border-b border-gray-700 hover:text-goldenrod transition" style="color: white;">Reservations</a>
+                <a href="#order" onclick="toggleMobileMenu()" class="block text-white text-lg py-3 border-b border-gray-700 hover:text-goldenrod transition" style="color: white;">Order Online</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="block text-white text-lg py-3 border-b border-gray-700 hover:text-goldenrod transition" style="color: white;">Gallery</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block text-white text-lg py-3 border-b border-gray-700 hover:text-goldenrod transition" style="color: white;">Contact</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-charcoal bg-opacity-95 backdrop-blur-sm z-50 shadow-lg" style="background-color: rgba(34, 34, 34, 0.95);">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <!-- Hamburger Menu Button (Mobile) -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden text-white text-2xl mr-2">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    <div class="icon-flame"></div>
+                    <h1 class="text-3xl text-white heading-font">BIG WOK</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-white hover:text-goldenrod transition">Home</a>
+                    <a href="#menu" class="text-white hover:text-goldenrod transition">Menu</a>
+                    <a href="#how-it-works" class="text-white hover:text-goldenrod transition">How It Works</a>
+                    <a href="#reservations" class="text-white hover:text-goldenrod transition">Reservations</a>
+                    <a href="#order" class="text-white hover:text-goldenrod transition">Order Online</a>
+                    <a href="#contact" class="text-white hover:text-goldenrod transition">Contact</a>
+                </div>
+                <button onclick="toggleCart()" class="bg-fire-red text-white px-4 md:px-6 py-2 rounded-lg hover:bg-opacity-90 transition text-sm md:text-base" style="background-color: var(--fire-red);">
+                    <span class="font-semibold">Cart (<span id="cart-count">0</span>)</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-video-container">
+        <!-- Video Background (using placeholder image with animated overlay) -->
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1920&h=1080&fit=crop');">
+            <div class="absolute inset-0 bg-black opacity-40"></div>
+        </div>
+        <div class="hero-video-overlay"></div>
+
+        <div class="hero-content h-full flex items-center justify-center">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-7xl md:text-9xl text-white heading-font fire-text mb-6">
+                    YOUR BOWL.<br>OUR FLAME.
+                </h1>
+                <p class="text-2xl md:text-3xl text-white mb-12 font-light">
+                    Lake Forest's legendary all-you-can-eat stir-fry experience
+                </p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                    <button onclick="scrollToSection('order')" class="btn-primary">
+                        Build Your Bowl Online
+                    </button>
+                    <button onclick="scrollToSection('reservations')" class="btn-secondary">
+                        Book a Large Group
+                    </button>
+                </div>
+
+                <!-- Scroll Indicator -->
+                <div class="mt-20 animate-bounce">
+                    <svg class="w-8 h-8 mx-auto text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-6xl heading-font mb-8" style="color: var(--fire-red);">THE ART OF THE SIZZLE</h2>
+                <p class="text-xl text-gray-700 leading-relaxed mb-6">
+                    At Big Wok, we provide the canvas—you provide the inspiration. Since opening in Lake Forest, we've dedicated ourselves to the theater of Mongolian BBQ. With 24 fresh ingredients and our secret house-made sauces, no two bowls are ever the same.
+                </p>
+                <p class="text-2xl heading-font" style="color: var(--goldenrod);">
+                    Endless Bowls. Infinite Flavor.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20" style="background-color: var(--off-white);">
+        <div class="container mx-auto px-6">
+            <h2 class="text-6xl heading-font text-center mb-16" style="color: var(--charcoal);">HOW IT WORKS</h2>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Step 1 -->
+                <div class="text-center fade-in heat-glow p-8 bg-white rounded-xl">
+                    <div class="step-number mx-auto mb-6 heading-font">1</div>
+                    <h3 class="text-3xl heading-font mb-4" style="color: var(--fire-red);">CHOOSE</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Select from our fresh buffet of premium meats (beef, pork, lamb, shrimp), 24 crisp vegetables, and house-made noodles. Fill your bowl as high as you dare.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center fade-in heat-glow p-8 bg-white rounded-xl">
+                    <div class="step-number mx-auto mb-6 heading-font">2</div>
+                    <h3 class="text-3xl heading-font mb-4" style="color: var(--fire-red);">SAUCE</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Craft your signature flavor profile with our secret sauce bar. From Sweet & Sour to Spicy Dragon to Garlic Ginger—or invent your own masterpiece.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center fade-in heat-glow p-8 bg-white rounded-xl">
+                    <div class="step-number mx-auto mb-6 heading-font">3</div>
+                    <h3 class="text-3xl heading-font mb-4" style="color: var(--fire-red);">SIZZLE</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Watch our master chefs flash-sear your creation at 500°F on our signature circular grill. The flames leap, the wok sings, and your bowl transforms into culinary art.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Biscuit Legend Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h2 class="text-6xl heading-font mb-6" style="color: var(--goldenrod);">THE BISCUIT LEGEND</h2>
+                    <h3 class="text-3xl heading-font mb-4" style="color: var(--charcoal);">XIAO BING</h3>
+                    <p class="text-xl text-gray-700 leading-relaxed mb-6">
+                        Our legendary flaky sesame biscuit isn't just a side—it's an experience. Hand-rolled daily and toasted to golden perfection, these impossibly flaky rounds are studded with toasted sesame seeds and carry a subtle hint of sweetness.
+                    </p>
+                    <p class="text-lg text-gray-600 italic">
+                        "I come here just for the biscuits. The unlimited stir-fry is just a bonus!" — Sarah M., Yelp Review
+                    </p>
+                </div>
+                <div class="biscuit-card bg-cover bg-center rounded-xl shadow-2xl h-96" style="background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&h=600&fit=crop');">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20" style="background: linear-gradient(135deg, var(--charcoal) 0%, var(--fire-red) 100%);">
+        <div class="container mx-auto px-6">
+            <h2 class="text-6xl heading-font text-center mb-16 text-white">SIGNATURE FLAVORS</h2>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- Sweet & Sour -->
+                <div class="bg-white rounded-xl p-8 heat-glow fade-in">
+                    <div class="text-5xl mb-4">🍯</div>
+                    <h3 class="text-3xl heading-font mb-3" style="color: var(--fire-red);">SWEET & SOUR</h3>
+                    <p class="text-gray-700 mb-4">Classic tangy-sweet sauce with pineapple notes. Perfect for beginners and families.</p>
+                    <div class="text-sm text-gray-500">★ MOST POPULAR</div>
+                </div>
+
+                <!-- Spicy Dragon -->
+                <div class="bg-white rounded-xl p-8 heat-glow fade-in">
+                    <div class="text-5xl mb-4">🔥</div>
+                    <h3 class="text-3xl heading-font mb-3" style="color: var(--fire-red);">SPICY DRAGON</h3>
+                    <p class="text-gray-700 mb-4">Sichuan pepper, chili oil, and garlic unite in this fiery blend. Not for the faint of heart.</p>
+                    <div class="text-sm text-red-600 font-bold">★★★ HEAT LEVEL: EXTREME</div>
+                </div>
+
+                <!-- Garlic Ginger -->
+                <div class="bg-white rounded-xl p-8 heat-glow fade-in">
+                    <div class="text-5xl mb-4">🧄</div>
+                    <h3 class="text-3xl heading-font mb-3" style="color: var(--fire-red);">GARLIC GINGER</h3>
+                    <p class="text-gray-700 mb-4">Aromatic blend of fresh ginger, roasted garlic, and sesame oil. Chef's choice.</p>
+                    <div class="text-sm" style="color: var(--goldenrod);">★ SIGNATURE BLEND</div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <p class="text-2xl text-white mb-6 heading-font">OR CREATE YOUR OWN MASTERPIECE</p>
+                <p class="text-lg text-gray-200">Mix and match from our 12 house-made sauces and 15 spice blends</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-6xl heading-font text-center mb-4" style="color: var(--charcoal);">WHAT OUR GUESTS SAY</h2>
+            <div class="text-center mb-12">
+                <span class="text-3xl" style="color: var(--goldenrod);">★★★★★</span>
+                <p class="text-xl text-gray-600">4.5 / 5 stars on Google (240+ reviews)</p>
+            </div>
+
+            <div class="review-slider flex overflow-x-auto gap-6 pb-6">
+                <!-- Review 1 -->
+                <div class="review-card bg-gray-50 rounded-xl p-8 min-w-[350px] md:min-w-[400px]">
+                    <div class="text-2xl mb-4" style="color: var(--goldenrod);">★★★★★</div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "Best value in Orange County! The all-you-can-eat is legitimately unlimited, and the biscuits are INSANE. My kids love building their own bowls."
+                    </p>
+                    <div class="font-semibold" style="color: var(--fire-red);">— Jennifer K.</div>
+                    <div class="text-sm text-gray-500">Local Guide · 127 reviews</div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card bg-gray-50 rounded-xl p-8 min-w-[350px] md:min-w-[400px]">
+                    <div class="text-2xl mb-4" style="color: var(--goldenrod);">★★★★★</div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "The theatrical cooking experience is so fun to watch! Staff is incredibly fast and friendly. I've been coming here for 3 years and it never disappoints."
+                    </p>
+                    <div class="font-semibold" style="color: var(--fire-red);">— Marcus T.</div>
+                    <div class="text-sm text-gray-500">Yelp Elite · 89 reviews</div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card bg-gray-50 rounded-xl p-8 min-w-[350px] md:min-w-[400px]">
+                    <div class="text-2xl mb-4" style="color: var(--goldenrod);">★★★★★</div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "Perfect for large groups! We brought 15 people for a birthday and they accommodated us perfectly. Everyone got exactly what they wanted."
+                    </p>
+                    <div class="font-semibold" style="color: var(--fire-red);">— Sarah M.</div>
+                    <div class="text-sm text-gray-500">Google Reviewer · 43 reviews</div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="review-card bg-gray-50 rounded-xl p-8 min-w-[350px] md:min-w-[400px]">
+                    <div class="text-2xl mb-4" style="color: var(--goldenrod);">★★★★☆</div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "Solid Mongolian BBQ experience. Fresh ingredients, good variety, and the lunch special is a steal. Only note: biscuits contain lard (FYI for vegetarians)."
+                    </p>
+                    <div class="font-semibold" style="color: var(--fire-red);">— David L.</div>
+                    <div class="text-sm text-gray-500">Yelp Reviewer · 156 reviews</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservations Section -->
+    <section id="reservations" class="py-20" style="background-color: var(--off-white);">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-6xl heading-font text-center mb-8" style="color: var(--charcoal);">COZY GATHERING</h2>
+                <p class="text-xl text-center text-gray-700 mb-12">Book a table for your group of 4 to 20 guests</p>
+
+                <div class="bg-white rounded-2xl shadow-2xl p-10 fade-in">
+                    <div class="mb-8">
+                        <label class="block text-lg font-semibold mb-3" style="color: var(--charcoal);">Group Size</label>
+                        <input type="range" id="group-size" min="4" max="20" value="8" class="w-full"
+                               style="accent-color: var(--fire-red);" onchange="updateGroupSize(this.value)">
+                        <div class="text-center mt-2">
+                            <span class="text-3xl heading-font" style="color: var(--fire-red);" id="group-size-display">8</span>
+                            <span class="text-gray-600"> guests</span>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <label class="block text-lg font-semibold mb-3" style="color: var(--charcoal);">Date</label>
+                            <input type="date" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-fire-red focus:outline-none"
+                                   style="border-color: var(--fire-red);">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold mb-3" style="color: var(--charcoal);">Time</label>
+                            <select class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-fire-red focus:outline-none"
+                                    style="border-color: var(--fire-red);">
+                                <option>11:00 AM</option>
+                                <option>11:30 AM</option>
+                                <option>12:00 PM</option>
+                                <option>12:30 PM</option>
+                                <option>1:00 PM</option>
+                                <option>5:00 PM</option>
+                                <option>5:30 PM</option>
+                                <option>6:00 PM</option>
+                                <option>6:30 PM</option>
+                                <option>7:00 PM</option>
+                                <option>7:30 PM</option>
+                                <option>8:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="block text-lg font-semibold mb-3" style="color: var(--charcoal);">Name</label>
+                        <input type="text" class="w-full px-4 py-3 border-2 rounded-lg focus:outline-none"
+                               style="border-color: var(--fire-red);" placeholder="Your full name">
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="block text-lg font-semibold mb-3" style="color: var(--charcoal);">Phone</label>
+                        <input type="tel" class="w-full px-4 py-3 border-2 rounded-lg focus:outline-none"
+                               style="border-color: var(--fire-red);" placeholder="(949) 555-0123">
+                    </div>
+
+                    <button onclick="showReservationConfirmation()" class="btn-primary w-full">
+                        RESERVE YOUR TABLE
+                    </button>
+
+                    <p class="text-sm text-gray-500 text-center mt-4">
+                        * This is a demo interface. No actual reservation will be made.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Online Section -->
+    <section id="order" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-6xl heading-font text-center mb-16" style="color: var(--fire-red);">ORDER FOR DELIVERY</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Big Wok Meal -->
+                <div class="bg-white border-2 rounded-xl overflow-hidden shadow-lg heat-glow fade-in hover:shadow-2xl transition"
+                     style="border-color: var(--goldenrod);">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=800&h=600&fit=crop');"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl heading-font mb-2" style="color: var(--fire-red);">THE BIG WOK MEAL</h3>
+                        <p class="text-gray-600 mb-4">Your choice of fresh meats and vegetables, flash-seared at 500 degrees, served with our legendary flaky sesame biscuit.</p>
+                        <div class="text-3xl font-bold mb-4" style="color: var(--charcoal);">$16.45</div>
+
+                        <div class="space-y-2 mb-6">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" style="accent-color: var(--fire-red);">
+                                <span class="text-sm">Extra Biscuits (+$2.00)</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" style="accent-color: var(--fire-red);">
+                                <span class="text-sm">No Rice</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" style="accent-color: var(--fire-red);">
+                                <span class="text-sm">Extra Spicy</span>
+                            </label>
+                        </div>
+
+                        <button onclick="addToCart('Big Wok Meal', 16.45)" class="w-full bg-fire-red text-white py-3 rounded-lg font-bold hover:bg-opacity-90 transition"
+                                style="background-color: var(--fire-red);">
+                            ADD TO CRAVE BAG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Premium Feast -->
+                <div class="bg-white border-2 rounded-xl overflow-hidden shadow-lg heat-glow fade-in hover:shadow-2xl transition"
+                     style="border-color: var(--goldenrod);">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&h=600&fit=crop');"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl heading-font mb-2" style="color: var(--fire-red);">PREMIUM FEAST</h3>
+                        <p class="text-gray-600 mb-4">Double protein serving with lamb and shrimp, extra vegetables, rice, and 2 sesame biscuits.</p>
+                        <div class="text-3xl font-bold mb-4" style="color: var(--charcoal);">$22.95</div>
+
+                        <div class="space-y-2 mb-6">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" style="accent-color: var(--fire-red);">
+                                <span class="text-sm">Extra Biscuits (+$2.00)</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" style="accent-color: var(--fire-red);">
+                                <span class="text-sm">No Rice</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" style="accent-color: var(--fire-red);">
+                                <span class="text-sm">Extra Spicy</span>
+                            </label>
+                        </div>
+
+                        <button onclick="addToCart('Premium Feast', 22.95)" class="w-full bg-fire-red text-white py-3 rounded-lg font-bold hover:bg-opacity-90 transition"
+                                style="background-color: var(--fire-red);">
+                            ADD TO CRAVE BAG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thai Tea Bundle -->
+                <div class="bg-white border-2 rounded-xl overflow-hidden shadow-lg heat-glow fade-in hover:shadow-2xl transition"
+                     style="border-color: var(--goldenrod);">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1556881261-6c92e6d7b9fc?w=800&h=600&fit=crop');"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl heading-font mb-2" style="color: var(--fire-red);">THAI TEA BUNDLE</h3>
+                        <p class="text-gray-600 mb-4">One Big Wok Meal plus your choice of Thai Tea or Brown Sugar Milk Tea (24 oz).</p>
+                        <div class="text-3xl font-bold mb-4" style="color: var(--charcoal);">$20.95</div>
+
+                        <div class="space-y-2 mb-6">
+                            <label class="flex items-center">
+                                <input type="radio" name="tea" class="mr-2" style="accent-color: var(--fire-red);">
+                                <span class="text-sm">Thai Tea</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="tea" class="mr-2" style="accent-color: var(--fire-red);">
+                                <span class="text-sm">Brown Sugar Milk Tea</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" style="accent-color: var(--fire-red);">
+                                <span class="text-sm">Extra Biscuits (+$2.00)</span>
+                            </label>
+                        </div>
+
+                        <button onclick="addToCart('Thai Tea Bundle', 20.95)" class="w-full bg-fire-red text-white py-3 rounded-lg font-bold hover:bg-opacity-90 transition"
+                                style="background-color: var(--fire-red);">
+                            ADD TO CRAVE BAG
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-sm text-gray-500">* This is a demo interface. No actual orders will be processed.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section - Sizzle Reel -->
+    <section id="gallery" class="py-20" style="background-color: var(--off-white);">
+        <div class="container mx-auto px-6">
+            <h2 class="text-6xl heading-font text-center mb-4" style="color: var(--charcoal);">THE SIZZLE REEL</h2>
+            <p class="text-xl text-center text-gray-600 mb-16">Experience the heat, flavor, and energy</p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Gallery Item 1 -->
+                <div class="relative overflow-hidden rounded-xl aspect-square heat-glow fade-in group cursor-pointer">
+                    <div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-110 transition duration-700"
+                         style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&h=600&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent opacity-70"></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                        <p class="text-sm heading-font">FLAMES IN ACTION</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="relative overflow-hidden rounded-xl aspect-square heat-glow fade-in group cursor-pointer">
+                    <div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-110 transition duration-700"
+                         style="background-image: url('https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&h=600&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent opacity-70"></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                        <p class="text-sm heading-font">FRESH INGREDIENTS</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="relative overflow-hidden rounded-xl aspect-square heat-glow fade-in group cursor-pointer">
+                    <div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-110 transition duration-700"
+                         style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=600&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent opacity-70"></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                        <p class="text-sm heading-font">PERFECTION</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="relative overflow-hidden rounded-xl aspect-square heat-glow fade-in group cursor-pointer">
+                    <div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-110 transition duration-700"
+                         style="background-image: url('https://images.unsplash.com/photo-1529042410759-befb1204b468?w=600&h=600&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent opacity-70"></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                        <p class="text-sm heading-font">FAMILY SMILES</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="relative overflow-hidden rounded-xl aspect-square heat-glow fade-in group cursor-pointer">
+                    <div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-110 transition duration-700"
+                         style="background-image: url('https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=600&h=600&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent opacity-70"></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                        <p class="text-sm heading-font">MASTER CHEFS</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="relative overflow-hidden rounded-xl aspect-square heat-glow fade-in group cursor-pointer">
+                    <div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-110 transition duration-700"
+                         style="background-image: url('https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&h=600&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent opacity-70"></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                        <p class="text-sm heading-font">COLORFUL SPREADS</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 7 -->
+                <div class="relative overflow-hidden rounded-xl aspect-square heat-glow fade-in group cursor-pointer">
+                    <div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-110 transition duration-700"
+                         style="background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=600&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent opacity-70"></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                        <p class="text-sm heading-font">GOLDEN BISCUITS</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 8 -->
+                <div class="relative overflow-hidden rounded-xl aspect-square heat-glow fade-in group cursor-pointer">
+                    <div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-110 transition duration-700"
+                         style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=600&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent opacity-70"></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                        <p class="text-sm heading-font">READY TO SERVE</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-lg text-gray-600 italic">"Every bowl tells a story. Every visit creates a memory."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20" style="background: linear-gradient(135deg, var(--charcoal) 0%, #333 100%);">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="text-white fade-in">
+                    <h2 class="text-6xl heading-font mb-8">VISIT US</h2>
+
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-2xl heading-font mb-2" style="color: var(--goldenrod);">LOCATION</h3>
+                            <p class="text-xl">26771 Rancho Pkwy</p>
+                            <p class="text-xl">Lake Forest, CA 92630</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl heading-font mb-2" style="color: var(--goldenrod);">HOURS</h3>
+                            <p class="text-lg">Monday - Thursday: 11:00 AM - 8:30 PM</p>
+                            <p class="text-lg">Friday - Saturday: 11:00 AM - 9:00 PM</p>
+                            <p class="text-lg">Sunday: 11:00 AM - 8:30 PM</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl heading-font mb-2" style="color: var(--goldenrod);">CONTACT</h3>
+                            <p class="text-xl mb-2">📞 (949) 215-7003</p>
+                            <p class="text-xl">🌐 bigwokmongolianbarbq.shop</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl heading-font mb-2" style="color: var(--goldenrod);">PARKING</h3>
+                            <p class="text-lg">Large free parking lot</p>
+                            <p class="text-lg">Wheelchair accessible entrance & seating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="fade-in">
+                    <div class="bg-gray-300 rounded-xl h-96 flex items-center justify-center">
+                        <div class="text-center">
+                            <svg class="w-16 h-16 mx-auto mb-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <p class="text-gray-600 text-lg">Interactive Map Placeholder</p>
+                            <p class="text-gray-500 text-sm mt-2">26771 Rancho Pkwy, Lake Forest</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl heading-font mb-4" style="color: var(--goldenrod);">ABOUT BIG WOK</h3>
+                    <p class="text-gray-400">Lake Forest's premier Mongolian BBQ experience since 2015. Unlimited customization, fresh ingredients, and our legendary sesame biscuits.</p>
+                </div>
+                <div>
+                    <h3 class="text-2xl heading-font mb-4" style="color: var(--goldenrod);">QUICK LINKS</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#menu" class="hover:text-white transition">Menu</a></li>
+                        <li><a href="#reservations" class="hover:text-white transition">Reservations</a></li>
+                        <li><a href="#order" class="hover:text-white transition">Order Online</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl heading-font mb-4" style="color: var(--goldenrod);">FOLLOW US</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-3xl hover:text-goldenrod transition" style="color: var(--goldenrod);">📘</a>
+                        <a href="#" class="text-3xl hover:text-goldenrod transition" style="color: var(--goldenrod);">📸</a>
+                        <a href="#" class="text-3xl hover:text-goldenrod transition" style="color: var(--goldenrod);">🐦</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500">© 2025 Big Wok Mongolian Bar-B-Q. All rights reserved.</p>
+                <p class="text-gray-600 text-sm mt-2">This is a demo website. Design concept for presentation purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-out Cart Panel -->
+    <div id="cart-panel" class="cart-panel">
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex items-center justify-between">
+                <h3 class="text-3xl heading-font" style="color: var(--fire-red);">CRAVE BAG</h3>
+                <button onclick="toggleCart()" class="text-3xl text-gray-600 hover:text-black">&times;</button>
+            </div>
+        </div>
+
+        <div id="cart-items" class="p-6 flex-1">
+            <p class="text-gray-500 text-center py-12">Your bag is empty</p>
+        </div>
+
+        <div class="border-t border-gray-200 p-6">
+            <div class="flex justify-between mb-4 text-xl font-bold">
+                <span>Subtotal:</span>
+                <span id="cart-total" style="color: var(--fire-red);">$0.00</span>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-semibold mb-2">Digital Tip for Grill Cooks</label>
+                <div class="grid grid-cols-4 gap-2">
+                    <button class="border-2 py-2 rounded hover:bg-gray-100" style="border-color: var(--goldenrod);">10%</button>
+                    <button class="border-2 py-2 rounded hover:bg-gray-100" style="border-color: var(--goldenrod);">15%</button>
+                    <button class="border-2 py-2 rounded hover:bg-gray-100" style="border-color: var(--goldenrod);">20%</button>
+                    <button class="border-2 py-2 rounded hover:bg-gray-100" style="border-color: var(--goldenrod);">25%</button>
+                </div>
+            </div>
+
+            <button onclick="checkout()" class="w-full bg-fire-red text-white py-4 rounded-lg font-bold text-lg hover:bg-opacity-90 transition"
+                    style="background-color: var(--fire-red);">
+                CHECKOUT
+            </button>
+
+            <p class="text-xs text-gray-500 text-center mt-3">* Demo only - no actual order will be placed</p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="text-6xl mb-4">✓</div>
+            <h3 class="text-4xl heading-font mb-4" style="color: var(--fire-red);">SUCCESS!</h3>
+            <div id="modal-message" class="text-xl text-gray-700 mb-6"></div>
+            <button onclick="closeModal()" class="btn-primary">
+                CLOSE
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            menu.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+
+        // Cart Management
+        let cart = [];
+        let cartCount = 0;
+
+        function toggleCart() {
+            const panel = document.getElementById('cart-panel');
+            panel.classList.toggle('open');
+        }
+
+        function addToCart(itemName, price) {
+            cart.push({ name: itemName, price: price });
+            cartCount++;
+            updateCart();
+
+            // Show brief notification
+            showNotification(`${itemName} added to cart!`);
+        }
+
+        function updateCart() {
+            document.getElementById('cart-count').textContent = cartCount;
+
+            const cartItemsDiv = document.getElementById('cart-items');
+            const cartTotalSpan = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p class="text-gray-500 text-center py-12">Your bag is empty</p>';
+                cartTotalSpan.textContent = '$0.00';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="flex justify-between items-center mb-4 pb-4 border-b border-gray-200">
+                        <div>
+                            <div class="font-semibold">${item.name}</div>
+                            <div class="text-sm text-gray-600">$${item.price.toFixed(2)}</div>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700">
+                            Remove
+                        </button>
+                    </div>
+                `;
+            });
+
+            cartItemsDiv.innerHTML = html;
+            cartTotalSpan.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            cartCount--;
+            updateCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showModal('Please add items to your cart before checking out.');
+                return;
+            }
+
+            // Simulate checkout process
+            showModal('Searching for available delivery times...');
+
+            setTimeout(() => {
+                const total = cart.reduce((sum, item) => sum + item.price, 0);
+                showModal(`Order confirmed! Your total is $${total.toFixed(2)}. Estimated delivery: 35-45 minutes.`);
+                cart = [];
+                cartCount = 0;
+                updateCart();
+                toggleCart();
+            }, 2000);
+        }
+
+        // Reservation
+        function updateGroupSize(value) {
+            document.getElementById('group-size-display').textContent = value;
+        }
+
+        function showReservationConfirmation() {
+            const groupSize = document.getElementById('group-size').value;
+
+            showModal('Searching for tables...');
+
+            setTimeout(() => {
+                showModal(`Table reserved for ${groupSize} guests! We'll send you a confirmation email shortly.`);
+            }, 1500);
+        }
+
+        // Modal
+        function showModal(message) {
+            document.getElementById('modal-message').textContent = message;
+            document.getElementById('success-modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('success-modal').classList.remove('show');
+        }
+
+        // Notification
+        function showNotification(message) {
+            // Simple alert for demo
+            console.log(message);
+        }
+
+        // Scroll to Section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fade-in on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Heat Glow Observer
+        const glowObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, observerOptions);
+
+        // Initialize observers
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+            document.querySelectorAll('.heat-glow').forEach(el => glowObserver.observe(el));
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
